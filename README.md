@@ -1,6 +1,6 @@
 # Brain Tumor MRI Classifier
 
-A transfer-learning image classifier that distinguishes four categories of brain MRI scans — **glioma**, **meningioma**, **pituitary tumor**, and **no tumor** — using an Xception backbone. The focus of this project is on **critical evaluation and explainability**, not on chasing a high accuracy number.
+A transfer-learning image classifier that distinguishes four categories of brain MRI scans (**glioma**, **meningioma**, **pituitary tumor**, **no tumor**) using an Xception backbone. The focus is on critical evaluation and explainability, not on chasing a high accuracy number.
 
 ## What it does
 
@@ -12,7 +12,7 @@ A transfer-learning image classifier that distinguishes four categories of brain
 
 ## Approach
 
-**Model:** Xception pre-trained on ImageNet, with a small classification head (Dropout → Dense 128 → Dropout → Dense 4 softmax). All layers are fine-tuned at lr=0.001 (Adamax). Early stopping (patience=3, restore best weights) prevents using an overfit final epoch.
+**Model:** Xception pre-trained on ImageNet, with a small classification head (Dropout > Dense 128 > Dropout > Dense 4 softmax). All layers are fine-tuned at lr=0.001 (Adamax). Early stopping (patience=3, restore best weights) prevents using an overfit final epoch.
 
 **Data split:** The provided Training set is used for training. The provided Testing set is split 50/50 into validation (for model selection) and test (for final evaluation).
 
@@ -35,7 +35,7 @@ A transfer-learning image classifier that distinguishes four categories of brain
 | No tumor | 0.90 | 1.00 | 0.95 |
 | Pituitary | 0.95 | 1.00 | 0.98 |
 
-**Key observation:** Glioma has the lowest recall (~0.81) — the model misses roughly 1 in 5 glioma cases. This is the most clinically concerning failure mode because glioma (especially high-grade) is the most aggressive tumor type.
+**Key observation:** Glioma has the lowest recall (~0.81). The model misses roughly 1 in 5 glioma cases. This is the most concerning failure mode because glioma (especially high-grade) is the most aggressive tumor type.
 
 ## Limitations
 
@@ -54,7 +54,7 @@ These are discussed in detail in the notebook. In brief:
 1. Upload the notebook to [Google Colab](https://colab.research.google.com/)
 2. Download the dataset from [Kaggle](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
 3. Upload `Training/` and `Testing/` folders into a `data/` directory in Colab
-4. Set runtime to **GPU** (Runtime → Change runtime type → T4 GPU)
+4. Set runtime to **GPU** (Runtime > Change runtime type > T4 GPU)
 5. Run all cells
 
 ### Option B: Local
