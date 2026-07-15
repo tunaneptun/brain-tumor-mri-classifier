@@ -4,7 +4,7 @@ A transfer-learning image classifier that distinguishes four categories of brain
 
 ## What it does
 
-- Loads and explores the [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) (~5,600 training + ~1,600 test images)
+- Loads and explores a combined brain tumor MRI dataset (~5,600 training + ~1,600 test images)
 - Trains an Xception-based classifier with transfer learning (full fine-tuning)
 - Evaluates with confusion matrix, per-class precision/recall/F1, ROC curves + AUC, and calibration analysis
 - Visualizes model decisions with **Grad-CAM** (on correct *and* misclassified examples) and layer activation maps
@@ -49,23 +49,13 @@ These are discussed in detail in the notebook. In brief:
 
 ## How to run
 
-### Option A: Google Colab (recommended)
-
-1. Upload the notebook to [Google Colab](https://colab.research.google.com/)
-2. Download the dataset from [Kaggle](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
-3. Upload `Training/` and `Testing/` folders into a `data/` directory in Colab
-4. Set runtime to **GPU** (Runtime > Change runtime type > T4 GPU)
-5. Run all cells
-
-### Option B: Local
-
 ```bash
 git clone <this-repo>
 cd brain-tumor-mri-classifier
 pip install -r requirements.txt
 ```
 
-Download the dataset from Kaggle and place the folders:
+Download the dataset and place the folders as:
 ```
 data/
   Training/
@@ -90,10 +80,16 @@ pip install -r requirements.txt
 
 Requires Python 3.8+ and TensorFlow 2.x.
 
-## Data attribution
+## Data sources
 
-Dataset: [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) by masoudnickparvar.
-Combined from figshare, SARTAJ, and Br35H datasets. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The dataset is a combination of the following publicly available brain MRI collections:
+
+- [figshare Brain Tumor Dataset](https://figshare.com/articles/dataset/brain_tumor_dataset/1512427) (Cheng et al.)
+- [SARTAJ Brain Tumor Classification Dataset](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri)
+- [Br35H Brain Tumor Detection Dataset](https://www.kaggle.com/datasets/ahmedhamada0/brain-tumor-detection)
+- [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) (combined version by masoudnickparvar)
+
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Analyses included
 
